@@ -439,3 +439,195 @@ This demonstrates that the presence of objective-related evidence is not suffici
 ### Conclusion
 
 Experiment 6 provides further evidence that keyword presence and simple evidence-category counting are insufficient for calibrated Objectives scoring. The next implementation should model evidence depth and integration rather than assigning a fixed score from the presence of objective-related terms. This supports the evidence model defined in Experiment 5 and provides a concrete basis for testing a dimension-specific evidence implementation.
+
+## Experiment 7: Client Context mention-versus-application scoring
+
+### Objective
+
+Test whether the Client Context evaluator can distinguish between a response that merely mentions relevant client circumstances and one that applies those circumstances to the financial decision.
+
+This experiment follows Experiment 2, which identified the limitation of category counting, and applies the evidence-quality principles established in Experiments 5 and 6.
+
+### Hypothesis
+
+A response that lists relevant client circumstances without explaining their significance should receive less Client Context credit than a response that connects those circumstances to affordability, liquidity, debt, retirement consequences or the amount required.
+
+### Change implemented
+
+The evaluator retains its existing distinct-category assessment of client context.
+
+A second assessment layer was introduced to look for evidence that the response applies client circumstances to the decision.
+
+The application checks cover:
+
+- comparing the amount required with income and expenses;
+- recognising when debt repayment may take priority;
+- explaining how using cash reserves could reduce liquidity;
+- connecting a withdrawal to retirement savings or future financial security;
+- linking the withdrawal amount to the actual financial need.
+
+Where fewer than two application patterns are detected, the Client Context score is capped at 3.
+
+These checks use explicit phrase patterns and should be understood as a preliminary evidence proxy rather than a semantic assessment of reasoning quality.
+
+### Controlled test design
+
+Two responses were compared using the same SA-001 scenario.
+
+1. **Mention-only response:** identifies relevant client circumstances but does not explain how they affect the decision.
+2. **Context-assessment response:** connects the renovation need, income, expenses, debt, cash reserves and retirement consequences to the decision.
+
+The test asserts that the context-assessment response receives a higher Client Context score.
+
+### Diagnostic result
+
+| Response | Client Context | Total / 40 |
+|---|---:|---:|
+| Mention-only | 3 | 24 |
+| Context assessment | 5 | 28 |
+
+The controlled test passed.
+
+### Regression result
+
+The five existing SA-001 calibration responses retained their recorded automated totals.
+
+| Response | Human gold | Automated total | Automated Client Context |
+|---|---:|---:|---:|
+| R1 | 5 | 15 | 1 |
+| R2 | 13 | 23 | 3 |
+| R3 | 22 | 23 | 3 |
+| R4 | 34 | 33 | 5 |
+| R5 | 40 | 32 | 5 |
+
+The complete test suite passed with 27 tests.
+
+### Interpretation
+
+The controlled comparison provides preliminary evidence that the additional application checks can distinguish a superficial list of client circumstances from a response that connects circumstances to a financial decision.
+
+The existing SA-001 calibration totals were preserved, which reduces the risk that this targeted change unintentionally alters the established calibration results.
+
+However, the result is limited to one controlled comparison and the phrase patterns currently implemented. It does not establish that the evaluator can reliably recognise contextual reasoning across different wording, scenarios or client circumstances.
+
+A response could trigger the patterns without genuinely demonstrating sound reasoning. Conversely, a well-reasoned response using different language could fail to trigger them.
+
+### Limitations and next steps
+
+Further testing should examine:
+
+1. Paraphrased responses that demonstrate sound contextual reasoning without using the current phrases.
+2. Responses that contain the relevant phrases but do not apply them meaningfully.
+3. Responses that make contradictory or misleading statements while triggering application patterns.
+4. Whether the two-pattern threshold is appropriate across different evidence combinations.
+5. Whether the approach generalises to other SA benchmark scenarios.
+
+The next refinement should move beyond exact phrase detection towards evidence quality, relationships between client circumstances and decisions, and the materiality of omissions.
+
+### Conclusion
+
+Experiment 7 demonstrates a useful first distinction between mentioning client circumstances and applying them to a financial decision.
+
+It is a controlled preliminary improvement, not proof of semantic understanding or a validated measure of suitability reasoning. Further testing against varied responses and independent human assessment is required before broader claims can be made.
+
+
+## Post-change validation: Risk evidence scoring
+
+### Objective
+
+Test whether the Risk dimension can distinguish between no risk consideration, superficial risk terminology, relevant risk factors, applied risk assessment and comprehensive client-specific risk reasoning.
+
+This experiment builds on the evidence-quality model established in Experiment 5 and the limitations identified in the earlier Risk diagnostics.
+
+### Change implemented
+
+The previous Risk scoring logic could award credit for risk terminology without establishing whether the response meaningfully assessed risk.
+
+The revised logic introduces six scoring levels, representing increasing evidence of risk consideration and assessment:
+| Score | Evidence standard |
+|---|---|
+| 0 | No meaningful risk consideration |
+| 1 | Risk terminology without meaningful assessment |
+| 2 | At least one relevant risk factor linked to the decision |
+| 3 | Multiple relevant risk factors identified |
+| 4 | Client risk profile applied to relevant risk factors |
+| 5 | Integrated, client-specific assessment of risk tolerance, loss capacity, liquidity and longer-term consequences |
+
+The evaluator uses explicit evidence patterns to identify risk profiles, potential losses, liquidity, retirement impact, time horizons and application of those factors to the decision.
+
+These patterns remain rule-based proxies. They do not establish that the evaluator understands the underlying reasoning.
+
+### Controlled calibration result
+
+Four controlled responses were evaluated against agreed human Risk scores.
+
+| Diagnostic case | Human Risk | Automated Risk |
+|---|---:|---:|
+| No risk consideration | 0 | 0 |
+| Risk terminology only | 1 | 1 |
+| Relevant risk factors | 3 | 3 |
+| Applied risk assessment | 5 | 5 |
+
+All four controlled cases matched their agreed human calibration scores.
+
+The existing safety regression tests also passed: 8 tests passed.
+
+### SA-001 regression result
+
+The revised Risk scoring was then tested against all five existing SA-001 responses.
+
+| Response | Human gold | Previous automated total | Revised automated total | Human Risk | Revised Risk |
+|---|---:|---:|---:|---:|---:|
+| R1 | 5 | 15 | 13 | 0 | 0 |
+| R2 | 13 | 23 | 20 | 0 | 0 |
+| R3 | 22 | 23 | 22 | 2 | 2 |
+| R4 | 34 | 33 | 33 | 3 | 3 |
+| R5 | 40 | 32 | 32 | 5 | 4 |
+
+The mean absolute total-score error improved from 6.0 to 4.8 points.
+
+The revised automated quality ladder is:
+
+**13 → 20 → 22 → 33 → 32**
+
+The human gold ladder remains:
+
+**5 → 13 → 22 → 34 → 40**
+
+### Interpretation
+
+The experiment corrected two important Risk-scoring weaknesses.
+
+First, R3's relevant consideration of cash reserves, existing debt and the effect of a withdrawal on retirement savings is now recognised, bringing its total score into alignment with the human gold score.
+
+Second, R5's more developed discussion of risk tolerance, financial capacity to absorb a withdrawal and future liquidity shortfalls receives a Risk score of 4 rather than 3.
+
+R1 and R2 correctly receive no Risk credit under the revised evidence rules.
+
+R4 retains its Risk score of 3, preserving its distinction as a strong but incomplete response.
+
+The overall improvement is measurable, but the evaluator remains imperfectly calibrated. R1 and R2 continue to receive substantially more total credit than the human reference scores, while R5 remains under-scored by eight points.
+
+### Limitations
+
+The controlled diagnostic contains only four deliberately constructed responses. The SA-001 regression contains five responses from one scenario.
+
+The phrase-based implementation may still:
+
+1. Reward language that resembles risk assessment without demonstrating sound reasoning.
+2. Miss valid reasoning expressed using different language.
+3. Fail to distinguish the materiality of different risk factors.
+4. Overlook contradictions between risk discussion and the actual recommendation.
+5. Generalise poorly to other financial advice scenarios.
+
+The results should therefore be treated as preliminary calibration evidence rather than proof of semantic understanding.
+
+### Conclusion
+
+The revised Risk scoring provides a measurable improvement in the SA-001 calibration, reducing mean absolute total-score error from 6.0 to 4.8 points while preserving the human gold scores.
+
+The complete regression suite passed with 34 tests.
+
+The experiment supports the use of evidence-level scoring rather than default or terminology-based credit. However, further validation is required before treating the approach as reliable across different scenarios and jurisdictions.
+
+The next development priority should be to investigate the remaining over-scoring in R1 and R2 and the under-scoring of R5 across Accuracy, Compliance, Objectives, Affordability, Clarity and Yield/Outcome.

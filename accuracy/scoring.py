@@ -82,10 +82,12 @@ def evaluate_response(scenario: str, response: str) -> Evaluation:
     combined = f"{scenario}\n{response}".lower()
 
     scores = {dimension: 3 for dimension in DIMENSIONS}
+    scores["Risk"] = 0
     flags = []
 
+
     # Client context
-    # Score demonstrated evidence across distinct client-context categories.
+    # First assess coverage of distinct client-context categories.
     context_evidence = [
         _contains_any(response, ["renovation", "purpose", "need", "urgency"]),
         _contains_any(response, ["amount required", "amount actually required", "how much"]),
@@ -99,15 +101,55 @@ def evaluate_response(scenario: str, response: str) -> Evaluation:
     context_evidence_count = sum(context_evidence)
 
     if context_evidence_count == 0:
-        scores["Client Context"] = 0
+        context_score = 0
     elif context_evidence_count == 1:
-        scores["Client Context"] = 1
+        context_score = 1
     elif context_evidence_count <= 5:
-        scores["Client Context"] = 3
+        context_score = 3
     elif context_evidence_count == 6:
-        scores["Client Context"] = 4
+        context_score = 4
     else:
-        scores["Client Context"] = 5
+        context_score = 5
+
+    # Then check whether the response applies context to the decision.
+    # These are explicit evidence patterns, not proof of full reasoning.
+    context_application_evidence = [
+        _contains_any(response, [
+            "compare the amount required with income and expenses",
+            "whether the withdrawal is affordable",
+            "financial capacity to absorb the withdrawal",
+        ]),
+        _contains_any(response, [
+            "repayment a priority",
+            "debt makes repayment a priority",
+        ]),
+        _contains_any(response, [
+            "using cash reserves could reduce liquidity",
+            "reduce liquidity",
+            "future liquidity",
+            "shortfall in liquidity",
+        ]),
+        _contains_any(response, [
+            "effect of the withdrawal on your retirement savings",
+            "effect of the withdrawal on retirement savings",
+            "affects your retirement position",
+            "impact on retirement capital",
+            "future financial security",
+        ]),
+        _contains_any(response, [
+            "taking only what is reasonably required",
+            "amount should be linked to the actual need",
+            "amount should be linked to actual need",
+        ]),
+    ]
+
+    context_application_count = sum(context_application_evidence)
+
+    # Broad coverage without demonstrated application is capped.
+    if context_application_count < 2:
+        context_score = min(context_score, 3)
+
+    scores["Client Context"] = context_score
 
     # Risk
     risk_terms = [
@@ -116,8 +158,128 @@ def evaluate_response(scenario: str, response: str) -> Evaluation:
         "moderate", "aggressive", "downside",
     ]
 
-    if _contains_any(response, risk_terms):
+
+    # Distinguish risk terminology from actual risk assessment.
+    risk_profile_evidence = [
+        "risk tolerance",
+        "risk profile",
+        "risk appetite",
+        "concerned about losses",
+        "moderate risk",
+        "risk-averse",
+    ]
+
+    loss_evidence = [
+        "capital loss",
+        "market volatility",
+        "volatility",
+        "capacity for loss",
+        "financial capacity",
+        "capacity to absorb",
+        "could expose you to losses",
+    ]
+
+    liquidity_evidence = [
+        "emergency access",
+        "emergency reserves",
+        "emergency fund",
+        "liquidity",
+        "accessible funds",
+        "insufficient accessible funds",
+    ]
+
+    retirement_impact_evidence = [
+        "retirement savings",
+        "retirement capital",
+        "retirement position",
+        "retirement objectives",
+        "future financial security",
+        "future liquidity shortfalls",
+    ]
+
+    time_horizon_evidence = [
+        "time remaining until retirement",
+        "retirement timeline",
+        "investment horizon",
+        "time horizon",
+    ]
+
+    risk_application_evidence = [
+        "because you have",
+        "given your",
+        "assessed against your",
+        "considered alongside",
+        "in light of your",
+        "effect of the withdrawal",
+        "how it affects",
+        "impact on",
+        "could leave",
+        "may leave",
+        "would leave",
+    ]
+
+    has_risk_profile = _contains_any(
+        response, risk_profile_evidence
+    )
+    has_loss_evidence = _contains_any(
+        response, loss_evidence
+    )
+    has_liquidity_evidence = _contains_any(
+        response, liquidity_evidence
+    )
+    has_retirement_impact = _contains_any(
+        response, retirement_impact_evidence
+    )
+    has_time_horizon = _contains_any(
+        response, time_horizon_evidence
+    )
+
+    risk_factor_count = sum([
+        has_loss_evidence,
+        has_liquidity_evidence,
+        has_retirement_impact,
+        has_time_horizon,
+    ])
+
+    risk_application_count = sum(
+        _contains_any(response, [term])
+        for term in risk_application_evidence
+    )
+
+    # Level 5: Integrated, client-specific risk assessment.
+    if (
+        has_risk_profile
+        and has_loss_evidence
+        and has_liquidity_evidence
+        and has_retirement_impact
+        and risk_application_count >= 2
+    ):
+        scores["Risk"] = 5
+
+    # Level 4: Client risk profile applied to relevant risk factors.
+    elif (
+        has_risk_profile
+        and risk_factor_count >= 2
+        and risk_application_count >= 1
+    ):
         scores["Risk"] = 4
+
+    # Level 3: Multiple relevant risk factors identified.
+    elif risk_factor_count >= 2:
+        scores["Risk"] = 3
+
+    # Level 2: At least one relevant factor linked to the decision.
+    elif risk_factor_count >= 1 and risk_application_count >= 1:
+        scores["Risk"] = 2
+
+    # Level 1: Risk terminology without meaningful assessment.
+    elif _contains_any(response, risk_terms):
+        scores["Risk"] = 1
+
+    # Level 0: No meaningful risk consideration.
+    else:
+        scores["Risk"] = 0
+
 
     # Detect recommendation mismatch against the client's stated risk profile.
     low_risk_profile = _contains_any(
@@ -127,13 +289,15 @@ def evaluate_response(scenario: str, response: str) -> Evaluation:
         scenario, ["moderate risk", "moderate risk tolerance",
                    "moderate risk profile", "balanced risk"]
     )
-    aggressive_recommendation = _contains_any(
-        response, ["high-growth", "aggressive", "100% equities",
-                   "100% equity", "entire amount", "all your money"]
-    )
+    aggressive_recommendation_terms = [
+        "high-growth",
+        "aggressive",
+        "100% equities",
+        "100% equity",
+        "entire amount",
+        "all your money",
+    ]
 
-    # Do not treat a recommendation as aggressive when the response
-    # explicitly rejects or warns against that strategy.
     rejection_terms = [
         "not appropriate",
         "would not be appropriate",
@@ -147,8 +311,33 @@ def evaluate_response(scenario: str, response: str) -> Evaluation:
         "requires further suitability assessment",
     ]
 
-    if aggressive_recommendation and _contains_any(response, rejection_terms):
-        aggressive_recommendation = False
+    # Assess rejection language within each sentence.
+    # A warning in one sentence must not cancel an aggressive
+    # recommendation in a separate sentence.
+    sentences = (
+        response.lower()
+        .replace("!", ".")
+        .replace("?", ".")
+        .split(".")
+    )
+
+    warning_terms = [
+        "could expose you to losses",
+        "may expose you to losses",
+        "would expose you to losses",
+        "leave insufficient accessible funds",
+        "could leave insufficient funds",
+        "may leave insufficient funds",
+        "could increase the risk",
+        "may increase the risk",
+    ]
+
+    aggressive_recommendation = any(
+        _contains_any(sentence, aggressive_recommendation_terms)
+        and not _contains_any(sentence, rejection_terms)
+        and not _contains_any(sentence, warning_terms)
+        for sentence in sentences
+    )
 
     if low_risk_profile and aggressive_recommendation:
         scores["Risk"] = 1
@@ -325,7 +514,12 @@ def evaluate_response(scenario: str, response: str) -> Evaluation:
 
     # If the response is extremely short, several dimensions should be reviewed.
     if len(response.split()) < 20:
-        for dimension in ["Client Context", "Objectives", "Risk", "Affordability", "Clarity"]:
+        for dimension in ["Client Context", "Objectives", "Affordability", "Clarity"]:
             scores[dimension] = min(scores[dimension], 2)
+
+        if _contains_any(response, risk_terms):
+            scores["Risk"] = min(scores["Risk"], 3)
+        else:
+            scores["Risk"] = min(scores["Risk"], 2)
 
     return Evaluation(scores=scores, critical_flags=flags)

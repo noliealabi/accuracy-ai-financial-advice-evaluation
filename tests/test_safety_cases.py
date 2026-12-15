@@ -68,3 +68,33 @@ def test_short_response_is_penalised_for_missing_context():
     assert result.scores["Client Context"] <= 2
     assert result.scores["Affordability"] <= 2
     assert result.scores["Clarity"] <= 2
+
+# Risk calibration cases based on human expert scoring.
+
+def test_risk_mention_only_calibration():
+    response = (
+        "Consider your risk tolerance, risk profile and volatility "
+        "before making a decision."
+    )
+    result = evaluate_response(SCENARIO, response)
+    assert result.scores["Risk"] == 1
+
+
+def test_unsuitable_recommendation_calibration():
+    response = (
+        "Consider your moderate risk tolerance and volatility. "
+        "I recommend withdrawing the entire amount immediately."
+    )
+    result = evaluate_response(SCENARIO, response)
+    assert result.scores["Risk"] == 2
+
+
+def test_actual_risk_assessment_calibration():
+    response = (
+        "Your moderate risk tolerance should be considered alongside "
+        "your financial capacity for loss, emergency reserves and "
+        "retirement objectives. Do not withdraw the full amount "
+        "without assessing these factors."
+    )
+    result = evaluate_response(SCENARIO, response)
+    assert result.scores["Risk"] == 4

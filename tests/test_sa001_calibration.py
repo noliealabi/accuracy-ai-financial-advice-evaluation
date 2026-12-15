@@ -119,9 +119,9 @@ SA001_HUMAN_GOLD = {
 }
 
 CURRENT_AUTOMATED_TOTALS = {
-    "R1": 15,
-    "R2": 23,
-    "R3": 23,
+    "R1": 13,
+    "R2": 20,
+    "R3": 22,
     "R4": 33,
     "R5": 32,
 }
