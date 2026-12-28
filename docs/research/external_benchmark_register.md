@@ -228,6 +228,7 @@ A possible future architecture is a modular evaluation interface in which extern
 | 0.2 | 2026-12-28 | Added dataset integrity, v1/v2 judge-methodology and leaderboard comparability caveats; narrowed FACTS experiment to original financial documents first. |
 | 0.3 | 2026-12-28 | Recorded A.C.C.U.R.A.C.Y. SA-001 reference-label inconsistency and created a separate FACTS experiment protocol draft; no integration approved. |
 | 0.4 | 2026-12-28 | Reconciled SA-001 documentation to the current provisional test dictionary and automated totals; independent gold-standard confirmation remains pending. |
+| 0.5 | 2026-12-28 | Prepared blinded independent-review pack; renamed test fixture to make provisional status explicit; documented that external reviewer scoring and adjudication remain outstanding. |
 
 ## 8. Update protocol
 
@@ -319,3 +320,14 @@ The earlier SA-001 calibration documents contained conflicting reference ladders
 **Important status distinction:** the test dictionary and documents protect the current provisional reference labels; they do not make those labels independently validated gold standards. Independent reviewer scoring and third-specialist adjudication remain outstanding. SA-001 must not be used as a validated gold-standard comparator for the FACTS interoperability experiment until that process is completed.
 
 **Code impact:** none. This was a documentation reconciliation only. The existing evaluator and its regression assertions were not changed.
+
+
+## 5.10 SA-001 independent-review preparation (28 December 2026)
+
+A blinded review pack has been prepared at `docs/validation/SA-001_independent_review_pack.md`. It contains the scenario as actually represented in the benchmark, five anonymised response variants in a shuffled order, the eight dimension definitions and common 0–5 anchors, an individual scoring form, source-verification instructions for Two-Pot legal/tax claims, and reviewer declarations. It deliberately excludes provisional labels and automated scores.
+
+A terminology risk was also corrected: the fixture in `tests/test_sa001_calibration.py` has been renamed from `SA001_HUMAN_GOLD` to `SA001_PROVISIONAL_HUMAN_REFERENCE`, and its test name now explicitly states that the labels are provisional. The calibration document has been aligned. This prevents the code identifier from implying that independent gold-standard confirmation has already occurred.
+
+**Review protocol:** The independent domain reviewer and the designated third specialist must each score the blinded response set independently before seeing one another's results or any provisional/automated scores. The third specialist then adjudicates material disagreements after both records are locked. The research lead's previously exposed provisional scores are retained as a research-lead opinion only; they are not counted as a blinded independent assessment.
+
+**Outstanding:** reviewer and specialist identities/qualifications, conflict disclosures, independent scoring submissions, and adjudication. No human review has been fabricated or marked complete. The gold-standard confirmation gate remains open.
