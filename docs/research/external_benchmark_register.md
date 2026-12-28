@@ -227,6 +227,7 @@ A possible future architecture is a modular evaluation interface in which extern
 | 0.1 | 2026-12-28 | Initial living register; ten Mercor-selected benchmarks recorded; FACTS Grounding provenance, construct, permission and experiment assessment added. |
 | 0.2 | 2026-12-28 | Added dataset integrity, v1/v2 judge-methodology and leaderboard comparability caveats; narrowed FACTS experiment to original financial documents first. |
 | 0.3 | 2026-12-28 | Recorded A.C.C.U.R.A.C.Y. SA-001 reference-label inconsistency and created a separate FACTS experiment protocol draft; no integration approved. |
+| 0.4 | 2026-12-28 | Reconciled SA-001 documentation to the current provisional test dictionary and automated totals; independent gold-standard confirmation remains pending. |
 
 ## 8. Update protocol
 
@@ -303,3 +304,18 @@ The reviewed deterministic function in `accuracy/scoring.py` exposes `evaluate_r
 A separate draft protocol has been created at `docs/research/FACTS_grounding_experiment_protocol.md`. It proposes original synthetic financial documents, claim-level evidence labels, blinded independent annotation, and separate reporting of the diagnostic from the existing /40 score. It is design-only and not authorised for execution or core integration.
 
 **Current blocker:** reconcile the canonical SA-001 reference labels and confirm the independent reviewer/adjudicator protocol before any human-gold comparison. This is a research-integrity gate, not a reason to change project direction.
+
+
+## 5.9 SA-001 reconciliation outcome (28 December 2026)
+
+The earlier SA-001 calibration documents contained conflicting reference ladders and automated-score snapshots. The documentation has now been reconciled without changing scoring code.
+
+- Current provisional reference totals, aligned to the explicit `SA001_HUMAN_GOLD` test dictionary: **5, 13, 22, 34, 40**.
+- Current automated totals, aligned to `CURRENT_AUTOMATED_TOTALS`: **13, 20, 22, 33, 32**.
+- Current mean absolute total-score error against these provisional labels: **4.8/40**.
+- Earlier ladders and evaluator totals are now explicitly labelled historical snapshots in the validation documentation.
+- The canonical current table is in `docs/validation/SA-001_calibration.md`; `docs/validation/SA-001_disagreement_analysis.md` now carries a reconciliation notice.
+
+**Important status distinction:** the test dictionary and documents protect the current provisional reference labels; they do not make those labels independently validated gold standards. Independent reviewer scoring and third-specialist adjudication remain outstanding. SA-001 must not be used as a validated gold-standard comparator for the FACTS interoperability experiment until that process is completed.
+
+**Code impact:** none. This was a documentation reconciliation only. The existing evaluator and its regression assertions were not changed.
