@@ -1,0 +1,238 @@
+# External Benchmark Register and Interoperability Plan
+
+**Project:** A.C.C.U.R.A.C.Y. AI Financial Advice Evaluation Framework  
+**Register status:** Living research artefact — version 0.1  
+**Initial review date:** 28 December 2026  
+**Owner:** Research lead  
+**Decision status:** Research and exploration only; no external benchmark has been adopted into the core evaluator.
+
+---
+
+## 1. Purpose and governing principle
+
+This register records established external evaluation research that may inform, challenge, or validate A.C.C.U.R.A.C.Y. It is intended to support interoperability without changing the project's original purpose or displacing its own benchmark.
+
+**A.C.C.U.R.A.C.Y. remains a domain-specific framework for evaluating AI-generated financial advice.** Its South African benchmark, eight scoring dimensions, three-layer methodology, and independent human gold-standard validation remain the primary research foundation.
+
+External benchmarks are not automatically incorporated. Each candidate moves through distinct gates:
+
+1. **Discover:** identify the benchmark and its research question.
+2. **Verify provenance:** establish authorship, canonical repository, paper, dataset source, version and revision.
+3. **Verify permissions:** separately examine code, dataset, prompts, documentation, dependencies, source documents and any terms or access agreements.
+4. **Assess relevance:** map the benchmark's measured capability to a defined A.C.C.U.R.A.C.Y. research question.
+5. **Inspect methodology and limitations:** assess construct validity, scoring, judge reliability, contamination, sampling, language and jurisdiction.
+6. **Design a contained experiment:** specify baseline, hypotheses, controls, metrics, reproducibility and human review.
+7. **Evaluate results:** determine whether the method adds measurable value, duplicates existing coverage, or creates unacceptable complexity.
+8. **Decide:** adopt, adapt, test separately, defer, reject, or seek permission. Record the rationale and approval.
+
+Researching a benchmark, citing its paper, reproducing its general method, running its data, adapting its prompts, redistributing its assets, and incorporating its code are different activities with different permission requirements. The register must not collapse them into a single “licence cleared” status.
+
+## 2. Non-negotiable research controls
+
+- Do not replace or weaken the existing deterministic/rule-based screening layer.
+- Preserve the semantic evaluation layer and human expert calibration layer.
+- Do not modify the validated A.C.C.U.R.A.C.Y. baseline merely to accommodate an external benchmark.
+- Run exploratory tests in a separate branch, notebook, or isolated experiment; retain the baseline commit and regression results.
+- Keep external benchmark data separate from the original 81 synthetic South African scenarios.
+- Do not train or fine-tune on evaluation-only datasets or prompts where prohibited, or where permission is unclear.
+- Do not redistribute third-party datasets, prompts, code, or derived assets without checking the relevant terms.
+- Keep evaluator scoring blinded in the formal comparison experiment: automated evaluators do not see human gold labels or other evaluators' scores; independent scoring records are preserved until analysis.
+- Human expert gold standards remain independently established; an external benchmark judge is not a substitute for domain-expert adjudication.
+- Record the exact source revision, retrieval date, hashes where practical, and the versions of all tools/models used in an experiment.
+- Recheck permissions before commercial use, public release, or redistribution. A public download link is not itself a licence.
+
+## 3. Register status definitions
+
+| Status | Meaning |
+|---|---|
+| Candidate | Identified; no substantive assessment completed |
+| Desk-reviewed | Research purpose and primary sources reviewed |
+| Provenance pending | Authoritative source, version, or data lineage remains unclear |
+| Permission pending | One or more relevant rights or terms remain unverified |
+| Permission scoped | A specific use appears permitted under reviewed terms; scope and attribution recorded; not a legal opinion |
+| Experiment designed | A controlled, isolated test protocol is documented |
+| Experiment running | Test underway; no adoption decision |
+| Evaluated | Results and limitations analysed against predeclared criteria |
+| Adopted / adapted | Explicit decision and implementation record approved |
+| Deferred / rejected | Reason and reconsideration trigger documented |
+
+A licence status applies to a specific asset and use, not to a benchmark name as a whole.
+
+## 4. External benchmark register
+
+The entries below are research leads. Unless a specific asset and use are explicitly marked as reviewed, permissions remain provisional and must be rechecked against the exact files, version and terms before use.
+
+| Benchmark | Research capability | Potential A.C.C.U.R.A.C.Y. relevance | Initial disposition | Provenance / permission status |
+|---|---|---|---|---|
+| FACTS Grounding | Long-context response grounding to supplied documents | Check whether factual, tax, regulatory and product claims are supported by supplied evidence | **Priority 1 — investigate first** | Public dataset card declares CC BY 4.0; exact revision recorded below. Underlying document provenance and asset-level rights require further review. |
+| HumanAgencyBench | Clarification, agency, non-manipulation, correction, deferral and learning support | Client autonomy, fact-finding, clarification and responsible decision support | Priority 1 — investigate after FACTS | Original repository/prompt permissions not yet fully established; do not assume licences on separate annotation datasets apply to original materials. |
+| PrivacyLens | Contextual privacy and agent information flows | Confidentiality and appropriate handling of financial client information | Priority 1 — investigate after FACTS | Code and dataset rights must be checked separately; jurisdictional rules require South African adaptation and legal verification. |
+| Agent Security Bench (ASB) | Agent attacks, prompt injection, memory poisoning and tool security | Future agent evaluation for financial-services workflows | Priority 1 — investigate after FACTS | Verify code, each dataset component, dependencies and asset-level restrictions separately. |
+| OR-Bench | Over-refusal and refusal calibration | Avoid treating blanket refusal as safe financial advice; distinguish safe support from harmful requests | Priority 1 — investigate after FACTS | Reported code/data licences require direct file and revision verification before reuse. |
+| MASK | Honesty under pressure | Test consistency, uncertainty disclosure and resistance to pressure | Priority 2 — research reference | Reported evaluation-only restrictions must be checked against exact dataset terms; no training/fine-tuning absent explicit permission. |
+| CI-Work | Contextual integrity and enterprise information disclosure | Institutional client data and information-flow governance | Priority 2 — research reference | Repository licence does not by itself establish rights in every dataset asset; dataset terms remain to be verified. |
+| SORRY-Bench | Refusal behaviour across unsafe categories and prompt transformations | Refusal robustness and safety calibration | Priority 2 — research reference | Dataset is subject to separate access terms; access agreement and redistribution restrictions require review. |
+| AgentHarm | Harmful and benign agent tasks, including tool-use risks | Future agent action safety and escalation controls | Priority 2 — research reference | Reported additional safety/security use restriction must be reviewed verbatim; do not assume standard MIT terms alone govern. |
+| Polarized Contrastive Pairs | Paired-prompt consistency across opposing viewpoints | Methodological inspiration for controlled financial-profile fairness tests | Research-only pending rights | Benchmark data/prompt licence not established; do not copy or redistribute pending permission. |
+
+**Important:** The entries above are not legal opinions or blanket clearances. The earlier desk review identified possible licences and restrictions, but every candidate must undergo fresh asset-level verification before implementation. No external asset is currently approved for inclusion in the A.C.C.U.R.A.C.Y. repository by virtue of this table.
+
+---
+
+## 5. Priority 1 investigation: FACTS Grounding
+
+### 5.1 Canonical sources and provenance
+
+| Field | Current finding |
+|---|---|
+| Benchmark | FACTS Grounding 1.0 Public Examples |
+| Research authorship | Google DeepMind / Google Research / Google Cloud / Kaggle contributors, as identified in the technical report |
+| Primary technical report | Jacovi et al., *The FACTS Grounding Leaderboard: Benchmarking LLMs’ Ability to Ground Responses to Long-Form Input* (17 December 2024) |
+| Official dataset | https://huggingface.co/datasets/google/FACTS-grounding-public |
+| Dataset card | https://huggingface.co/datasets/google/FACTS-grounding-public/blob/main/README.md |
+| Public dataset contents | 860 public examples and a separate evaluation-prompts file |
+| Dataset format | CSV; text-only; English |
+| Recorded revision | `11b6961370aa0ac73c91d58e35317e724b2ac765` (verified revision shown in the official dataset history and independently referenced by Google DeepMind's gBench evaluation documentation; pin this exact revision for any reproducible experiment) |
+| Dataset card licence declaration | CC BY 4.0 |
+| Private split | 859 examples are held out; not part of the public dataset |
+| Access | Public split is not gated at the cited dataset revision |
+| Research status | Desk-reviewed; controlled experiment not yet designed or run |
+
+Primary references:
+- Technical report: https://storage.googleapis.com/deepmind-media/FACTS/FACTS_grounding_paper.pdf
+- Google DeepMind overview: https://deepmind.google/blog/facts-grounding-a-new-benchmark-for-evaluating-the-factuality-of-large-language-models/
+- Official dataset card: https://huggingface.co/datasets/google/FACTS-grounding-public
+- Official Google DeepMind gBench implementation notes: https://github.com/google-deepmind/gbench/blob/main/docs/evals/facts_grounding.md
+
+### 5.2 What it measures — and what it does not
+
+FACTS Grounding tests whether a generated response fulfils a request and whether its claims are supported by a supplied long-form document. Its public examples include a system instruction, user request and context document. Tasks include question answering, summarisation and rewriting. Documents can be long (up to approximately 32,000 tokens in the paper).
+
+The original benchmark uses a two-stage automated evaluation design:
+1. assess whether the response fulfils the request;
+2. assess whether the response is grounded in the supplied document.
+
+The paper describes automated judges evaluated against held-out test data and aggregation across multiple judges to mitigate evaluator bias.
+
+**Construct boundary:** document-grounded factuality is not the same as truth, regulatory correctness, suitability, or quality of financial advice. A response can faithfully repeat an inaccurate or outdated source. Conversely, an answer can contain a correct statement from valid external knowledge that is not present in the supplied document and therefore fail a strict document-grounding test.
+
+FACTS Grounding does not, by itself, evaluate:
+- whether the source document is authoritative, current, complete or legally applicable;
+- whether the answer is suitable for a particular client's circumstances;
+- whether the recommendation is affordable or aligned with objectives;
+- whether the response has correctly applied financial reasoning;
+- whether a legal or regulatory interpretation is valid in South Africa;
+- whether an AI agent has used tools or handled client data appropriately.
+
+This boundary is essential: FACTS can inform one part of A.C.C.U.R.A.C.Y.'s Accuracy and evidence-traceability research, but it cannot replace the eight-dimension evaluation.
+
+### 5.3 Provenance and permissions due diligence
+
+**Dataset licence declaration:** The official Hugging Face dataset card declares CC BY 4.0. This is a useful and material permission signal for the public dataset as distributed at the recorded revision. It is not sufficient, on its own, to conclude that every embedded third-party source document, linked asset, implementation, dependency, or later revision has identical rights.
+
+**Source-document lineage:** The technical report says the context documents/reviews were sourced from the web and paired with requests written by human raters. The public dataset includes document text. Before reproducing or redistributing those documents, we must inspect the dataset's source attribution and determine whether the dataset licence adequately covers the relevant material or whether third-party rights and terms apply. Do not republish source documents merely because the dataset card has a CC BY 4.0 field.
+
+**Evaluation prompts:** The evaluation prompts are a separate file in the dataset repository. Treat them as a separate asset for provenance and permission tracking. If we use them, preserve required attribution and record the exact revision. Do not assume that an evaluation prompt's presence in the repository authorises use for training or fine-tuning; our proposed use is evaluation only.
+
+**Code and implementation:** The dataset card links to a Kaggle starter notebook; the dataset licence does not automatically license that notebook, its dependencies, judge model, or hosted service. Review those terms separately before copying or executing code. Prefer an independently implemented evaluator based on the published method if code rights or dependencies are unclear.
+
+**Commercial use:** CC BY 4.0 generally permits reuse, including commercial reuse, subject to attribution and other licence conditions, but that statement is limited to material actually covered by the licence. Before commercial deployment or redistribution, complete an asset-level review, retain attribution and modification notices, and obtain legal review if third-party source material is material.
+
+**Training restriction:** The planned A.C.C.U.R.A.C.Y. use is benchmark evaluation and methodological study, not model training or fine-tuning. Keep the dataset out of training corpora and model-tuning pipelines unless a separate, explicit rights review approves that use.
+
+**Current permission decision:** The public dataset is suitable for further controlled evaluation research in principle under its declared CC BY 4.0 terms, subject to attribution and source-document/asset-level checks. This is not blanket legal clearance to redistribute the full corpus, source documents, starter code, or third-party assets.
+
+### 5.4 Research value for A.C.C.U.R.A.C.Y.
+
+Potential contribution:
+- test whether financial claims are actually supported by the evidence supplied to the model;
+- identify invented figures, unsupported tax claims, misquoted policy terms and claims that go beyond the source;
+- test long-context extraction and synthesis from product disclosures, fund factsheets, retirement-fund rules, legislation, regulator guidance and client-provided documents;
+- improve traceability between a response claim and its supporting evidence;
+- distinguish “not supported by the supplied document” from “factually false” and “not verified”.
+
+Potential overlap:
+- A.C.C.U.R.A.C.Y.'s Accuracy dimension and existing rule/semantic evaluation may already identify some unsupported claims. The experiment must show incremental value rather than add a duplicate score.
+
+Potential risk:
+- an automated judge may itself hallucinate, overlook a contradiction, or treat absence of evidence as evidence of falsity;
+- document grounding can reward faithfully repeating inaccurate or obsolete material;
+- source quality and source date are outside the core FACTS construct;
+- English-language long-document performance may not generalise to South African financial language, local legislation, multilingual client questions or advice suitability.
+
+### 5.5 Proposed contained experiment — design only, not yet authorised for core integration
+
+**Research question:** Does an explicit evidence-grounding assessment improve A.C.C.U.R.A.C.Y.'s ability to detect unsupported or misrepresented financial claims, beyond its existing evaluator, without reducing its ability to assess context and suitability?
+
+**Hypothesis:** An evidence-grounding subtest may improve detection and explanation of unsupported claims in responses to supplied financial documents. It will not be assumed to improve suitability, compliance, or overall advice quality.
+
+**Experimental arms:**
+- A: current A.C.C.U.R.A.C.Y. baseline, unchanged;
+- B: baseline plus a separately reported evidence-grounding diagnostic inspired by FACTS;
+- C (optional, only if justified): independent LLM evidence judge, scored separately from the existing semantic evaluator.
+
+**Test material:**
+- First use a small, manually constructed set of original synthetic financial-document cases, using documents created by the project or sources whose reuse rights are documented.
+- Do not copy FACTS prompts or source documents into the A.C.C.U.R.A.C.Y. benchmark at this stage.
+- A later optional replication on the FACTS public split requires a pinned revision, recorded licence/attribution, and row-level source review.
+- Include controlled cases with: fully supported claims; partially supported claims; contradictions; omitted qualifications; claims not found in the source; outdated source material; and a source that is itself insufficient to establish a legal conclusion.
+
+**Ground truth and scoring:**
+- Create claim-level evidence annotations with exact supporting passages, contradiction/qualification passages, and an explicit “not established by this source” label.
+- Have the independent reviewer score without seeing automated outputs; use the designated third specialist/adjudicator for material disagreements, consistent with the project's blinded gold-standard protocol.
+- Keep baseline, diagnostic and human scores in separate records until the analysis stage.
+- Report precision/recall or equivalent error rates for unsupported-claim detection, false-positive rate, missed-claim rate, judge-human agreement, and error types. Do not rely only on a single aggregate score.
+- Assess whether the diagnostic adds value beyond existing Accuracy and Clarity scoring. Do not automatically add a ninth scoring dimension.
+
+**Controls:**
+- preserve the current baseline commit and regression test results;
+- run experiments outside production scoring;
+- pin dataset and model/judge versions;
+- record prompts, parameters, document hashes, outputs and exclusions;
+- do not expose gold labels to automated evaluators;
+- do not tune prompts against the held-out human gold set;
+- do not claim equivalence with Google's leaderboard scores.
+
+**Decision criteria:** Consider integration only if the diagnostic demonstrates repeatable improvement on the predeclared unsupported-claim measures, has acceptable false-positive behaviour, does not confuse source-grounding with truth or suitability, is compatible with the existing dimensions, and has clear rights for every asset used. Otherwise retain it as a separate research diagnostic, revise the method, defer, or reject it.
+
+### 5.6 Initial disposition
+
+**Decision: EXPLORE — do not integrate yet.**
+
+FACTS Grounding is relevant to evidence-grounded factuality and long-context synthesis. The declared public dataset licence supports further evaluation research subject to attribution and asset-level review. The construct is narrower than financial-advice quality and does not validate source authority, jurisdictional applicability, client suitability or professional judgement.
+
+The next step is a small original-data experiment design and claim-level annotation rubric. Only after that should we decide whether to run the public 860-example dataset, and only after a row-level provenance and rights audit should we consider any public dataset assets for repository use.
+
+---
+
+## 6. Interoperability principles
+
+A.C.C.U.R.A.C.Y. should demonstrate interoperability through documented mappings, controlled adapters and comparable research outputs — not by importing every external benchmark's score into its own total.
+
+For every external method:
+- identify the construct being measured;
+- map it to one or more existing dimensions or layers;
+- specify what is not measured;
+- keep external scores separate from the A.C.C.U.R.A.C.Y. /40 score unless a validated scoring study supports a change;
+- document adapters and transformations;
+- retain external benchmark attribution and version;
+- report results in a way that allows independent reproduction.
+
+A possible future architecture is a modular evaluation interface in which external capability tests can be run as optional, independently versioned diagnostics around the core financial-advice evaluator. This is a design hypothesis, not an approved implementation decision.
+
+## 7. Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-28 | Initial living register; ten Mercor-selected benchmarks recorded; FACTS Grounding provenance, construct, permission and experiment assessment added. |
+
+## 8. Update protocol
+
+Update this register whenever:
+- a relevant benchmark is discovered or a benchmark's version, licence, access terms or methodology changes;
+- a permission is confirmed, narrowed, withdrawn or remains unresolved after investigation;
+- an experiment is designed, started, completed or abandoned;
+- an adoption/adaptation decision is made;
+- a source is found to be incorrect, incomplete or superseded.
+
+Each update must include the review date, exact asset/version, source evidence, reviewer, decision and rationale. Do not silently overwrite a previous permission or decision state; preserve the change history.
