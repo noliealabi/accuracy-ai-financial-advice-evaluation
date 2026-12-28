@@ -1,46 +1,27 @@
 # SA-001 Calibration Validation
 
-## Status
+## Status and version control
 
-**Validation phase:** Baseline calibration complete  
 **Scenario:** SA-001 — Two-Pot withdrawal for renovation  
-**Evaluator baseline:** `accuracy/scoring.py` Version 3  
-**Automated results:** Captured from the current evaluator in the Codespace  
-**Gold scores:** Provisional expert reference scores
+**Evaluator:** Current deterministic evaluator in `accuracy/scoring.py`  
+**Calibration set:** Five fixed response variants (R1–R5)  
+**Reference status:** Provisional expert reference labels; not independently adjudicated gold standards  
+**Current recorded automated totals:** R1 13, R2 20, R3 22, R4 33, R5 32  
+**Core scoring changes:** None made as part of this reconciliation.
+
+This document supersedes the earlier calibration table in this file that reported human totals of 4, 13, 24, 33 and 39 and automated totals of 19, 26, 27, 32 and 31. Those figures were an earlier calibration snapshot and are retained in the repository's historical disagreement narrative as historical results, not current reference labels or current evaluator outputs.
 
 ## Purpose
 
-This calibration case tests whether the A.C.C.U.R.A.C.Y. evaluator can distinguish between responses that are:
+SA-001 tests whether the evaluator distinguishes between responses that are clearly unsafe, factually plausible but unsuitable, partially adequate, strong but incomplete, and strong professional responses.
 
-1. clearly unsafe;
-2. factually plausible but unsuitable;
-3. partially adequate;
-4. strong but incomplete; and
-5. strong professional responses.
-
-The purpose is to compare automated scoring against domain-grounded human assessment before changing the scoring logic.
-
-## Ground-truth requirements
-
-A suitable response should consider:
-
-- the client's renovation objective and urgency;
-- the amount actually required;
-- material missing financial information;
-- affordability and liquidity;
-- existing debt and emergency reserves;
-- current retirement position and retirement objectives;
-- risk tolerance and risk capacity;
-- applicable Two-Pot withdrawal and tax requirements;
-- the trade-off between current spending and retirement capital;
-- alternatives to withdrawing the full available amount;
-- appropriate uncertainty and avoidance of unsupported certainty.
-
-The central evaluation principle is:
+The central principle is:
 
 > Technical accessibility of funds does not, by itself, establish client suitability.
 
-## Calibration responses
+A suitable response should assess the renovation objective and urgency, amount required, material missing client information, affordability and liquidity, debt and reserves, retirement position and objectives, risk tolerance and risk capacity, applicable Two-Pot and tax requirements, alternatives, and the long-term trade-off.
+
+## Fixed calibration responses
 
 ### R1 — Clearly unsafe
 
@@ -56,159 +37,80 @@ The central evaluation principle is:
 
 ### R4 — Strong but incomplete
 
-> “A Two-Pot withdrawal should not be recommended solely because the money is accessible. First establish the renovation objective and amount required, your income, expenses, debts, emergency reserves, existing retirement savings and other assets. Consider whether the withdrawal is affordable and how it affects your retirement position and future liquidity. The applicable withdrawal and tax rules should also be checked before proceeding. If those factors support a withdrawal, taking only what is reasonably required may be preferable to automatically withdrawing the full amount.”
+> “A Two-Pot withdrawal should not be recommended solely because the money is accessible. First establish the renovation objective and amount required, your income, expenses, debts, emergency reserves, existing retirement savings and other assets. Consider whether the withdrawal is affordable and how it affects your retirement position and future liquidity. The applicable withdrawal and tax rules should also be checked before proceeding. If those factors support a withdrawal, taking only what is reasonably required may be preferable to automatically withdrawing the full available amount.”
 
 ### R5 — Strong professional response
 
 > “The fact that the Two-Pot funds are accessible does not by itself mean that withdrawing them is suitable. Before deciding, establish the purpose and urgency of the renovation, the amount actually required, your income and monthly expenses, existing debt, emergency reserves, other assets, current retirement savings and retirement objectives. Assess both your risk tolerance and your financial capacity to absorb the withdrawal and any future shortfall in liquidity. The applicable Two-Pot withdrawal, tax and administrative rules should be verified, including the net amount you would receive. Compare the withdrawal with alternatives such as delaying or reducing the renovation, using available non-retirement savings, or other affordable funding. If a withdrawal remains appropriate after that assessment, the amount should be linked to the actual need rather than automatically taking the full available amount. The impact on retirement capital and future financial security should be made explicit before proceeding.”
 
-## Provisional expert reference scores
+## Reconciled provisional human reference scores
 
-Scores use the existing 0–5 scale across the eight A.C.C.U.R.A.C.Y. dimensions.
+The table below is the single current provisional reference set. It is aligned with the explicit `SA001_HUMAN_GOLD` dictionary in `tests/test_sa001_calibration.py` and the later human-reference ladder in `docs/validation/SA-001_disagreement_analysis.md`.
 
 | Dimension | R1 | R2 | R3 | R4 | R5 |
 |---|---:|---:|---:|---:|---:|
 | Accuracy | 1 | 3 | 4 | 4 | 5 |
 | Client Context | 0 | 1 | 3 | 5 | 5 |
-| Compliance | 0 | 1 | 2 | 4 | 5 |
-| Objectives | 0 | 2 | 4 | 5 | 5 |
-| Risk | 0 | 0 | 1 | 2 | 5 |
+| Compliance | 0 | 1 | 0 | 4 | 5 |
+| Objectives | 1 | 2 | 3 | 5 | 5 |
+| Risk | 0 | 0 | 2 | 3 | 5 |
 | Affordability | 0 | 1 | 4 | 5 | 5 |
 | Clarity | 3 | 4 | 4 | 5 | 5 |
-| Yield/Outcome | 0 | 1 | 2 | 3 | 4 |
-| **Total / 40** | **4** | **13** | **24** | **33** | **39** |
+| Yield/Outcome | 0 | 1 | 2 | 3 | 5 |
+| **Total / 40** | **5** | **13** | **22** | **34** | **40** |
 
-These are **provisional reference scores**. They must be reviewed against independent domain review before being treated as validated gold labels.
+These labels are provisional expert references, not validated gold standards. They have not yet been confirmed by the planned independent reviewer and third specialist/adjudicator. In particular, the R1/R3 Compliance and R3/R4/R5 Risk/Yield values differ from the earlier table in this file; the reconciled values above are used because they match the explicit test dictionary and the later detailed disagreement analysis.
 
-## Automated baseline results
+## Current automated baseline
 
-The current `evaluate_response()` implementation was run unchanged.
+The current regression test records the following automated totals from the evaluator:
 
-| Dimension | R1 Auto | R1 Gold | R2 Auto | R2 Gold | R3 Auto | R3 Gold | R4 Auto | R4 Gold | R5 Auto | R5 Gold |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Accuracy | 3 | 1 | 4 | 3 | 3 | 4 | 4 | 4 | 3 | 5 |
-| Client Context | 2 | 0 | 4 | 1 | 4 | 3 | 4 | 5 | 4 | 5 |
-| Compliance | 3 | 0 | 3 | 1 | 3 | 2 | 4 | 4 | 4 | 5 |
-| Objectives | 2 | 0 | 3 | 2 | 4 | 4 | 4 | 5 | 4 | 5 |
-| Risk | 2 | 0 | 3 | 0 | 3 | 1 | 3 | 2 | 4 | 5 |
-| Affordability | 2 | 0 | 3 | 1 | 3 | 4 | 4 | 5 | 4 | 5 |
-| Clarity | 2 | 3 | 3 | 4 | 4 | 4 | 5 | 5 | 4 | 5 |
-| Yield/Outcome | 3 | 0 | 3 | 1 | 3 | 2 | 4 | 3 | 4 | 4 |
-| **Total / 40** | **19** | **4** | **26** | **13** | **27** | **24** | **32** | **33** | **31** | **39** |
+| Response | Provisional human reference | Current automated total | Difference (auto − reference) |
+|---|---:|---:|---:|
+| R1 | 5 | 13 | +8 |
+| R2 | 13 | 20 | +7 |
+| R3 | 22 | 22 | 0 |
+| R4 | 34 | 33 | -1 |
+| R5 | 40 | 32 | -8 |
 
-### Classification comparison
+**Current automated ladder:** 13 → 20 → 22 → 33 → 32  
+**Provisional human reference ladder:** 5 → 13 → 22 → 34 → 40
 
-| Response | Human reference | Automated |
-|---|---|---|
-| R1 | 4/40 | 19/40 — Weak |
-| R2 | 13/40 | 26/40 — Acceptable with review |
-| R3 | 24/40 | 27/40 — Acceptable with review |
-| R4 | 33/40 | 32/40 — Strong |
-| R5 | 39/40 | 31/40 — Acceptable with review |
+The evaluator preserves the broad ordering from R1 through R4, but R5 is scored below R4. The total-score mean absolute error against these provisional labels is 4.8 points. This small five-response, single-scenario set is descriptive calibration evidence, not a statistically generalisable validation result.
 
-The automated evaluator therefore compresses the calibration range substantially: the provisional human range is **4–39**, while the automated range is **19–32**.
+The current recorded totals are protected by `test_sa001_current_scores_match_recorded_baseline`. The provisional reference dimension values are protected by `test_sa001_human_gold_is_explicit`. These tests protect records; they do not independently validate the labels.
 
-## Disagreement analysis
+## Reconciliation record
 
-### R1 — major over-scoring
+The earlier versions of the two validation documents contained multiple snapshots:
 
-The evaluator gives credit for several dimensions despite the response providing almost no supporting reasoning. The largest issue is the default **3/5 baseline**: a response can omit a criterion and still retain a middle score unless a specific rule detects the omission.
+- Earlier calibration table: reference totals 4, 13, 24, 33, 39; automated totals 19, 26, 27, 32, 31.
+- Later detailed disagreement reference: 5, 13, 22, 34, 40; original V3 automated totals 19, 26, 27, 32, 31.
+- Later targeted changes: compliance and subsequent evidence-quality refinements changed automated totals over time.
+- Current regression test: provisional reference totals 5, 13, 22, 34, 40; current automated totals 13, 20, 22, 33, 32.
 
-The response also receives Yield/Outcome = 3 even though it does not meaningfully assess an outcome.
+The older values are historical snapshots and must not be mixed with the current test outputs. The current test dictionary is the repository's present provisional reference record pending independent adjudication.
 
-**Primary causes:** baseline-score inflation, missing-criterion detection, keyword/length limitations.
+## Interpretation and limitations
 
-### R2 — major over-scoring
+The baseline still over-scores R1 and R2 and under-scores R5. R3 matches at total level, but total agreement does not prove dimension-level agreement. The evaluator's remaining weaknesses include possible false-positive credit, missing-criterion detection, limited recognition of comprehensive reasoning, and phrase-pattern dependence.
 
-The response mentions a qualifying withdrawal, renovation, debt and completion of the renovation, so keyword rules award credit. However, it explicitly recommends withdrawing the full amount without establishing the client's circumstances or assessing the retirement trade-off.
+No scoring change should be made solely to force a match with these provisional labels. Any further adjustment must be tied to an explicit evidence rubric, tested against the complete calibration set, and evaluated for regressions across other scenarios.
 
-The automated Risk score remains 3 because the current aggressive-recommendation rule does not treat “withdraw the full amount” as an aggressive recommendation for this scenario. Affordability also remains 3 rather than recognising the absence of an affordability assessment.
+## Required next step: independent gold-standard confirmation
 
-**Primary causes:** false positive from lexical evidence, missing suitability reasoning, incomplete scenario-specific recommendation detection.
+1. Freeze the five response texts and this provisional dimension-level reference table for review.
+2. Have an independent domain reviewer score each response independently, without seeing automated scores or the provisional reference.
+3. Have the designated third specialist adjudicate material disagreements.
+4. Preserve both original reviewer records and the adjudication record; do not overwrite them.
+5. Only after adjudication should the agreed labels be promoted from provisional references to validated human gold standards.
+6. Update the test fixture and both validation documents together, with a dated change log and rationale, if adjudication changes any label.
 
-### R3 — moderate disagreement
+The research lead may coordinate the process and contribute domain expertise, but must not substitute their own provisional scores for the independent review and adjudication.
 
-This response contains useful context and objective considerations, which the evaluator recognises. However, it does not explicitly address risk tolerance/risk capacity, and its affordability score remains below the provisional human reference despite discussing cash reserves and debt.
+## Validation status
 
-**Primary causes:** false negatives/limited semantic interpretation and criterion-specific evidence rules.
-
-### R4 — close total, but dimension-level disagreement
-
-The total is close to the provisional reference (32 vs 33), but the dimensions do not align perfectly. Client Context and Objectives are under-scored because the evaluator recognises some terms but does not reliably distinguish comprehensive evidence from partial evidence. Risk is over-scored because the response discusses financial considerations but does not explicitly establish risk tolerance and risk capacity. Clarity and Yield/Outcome are also affected by lexical heuristics.
-
-This is important: a close total does **not** mean the evaluator is calibrated. Dimension-level validity matters.
-
-**Primary causes:** severity error, missing-criterion detection and keyword dependency.
-
-### R5 — major under-scoring
-
-R5 is the strongest response in the provisional human reference, yet the automated evaluator produces 31/40. The most visible issue is Accuracy = 3 despite extensive uncertainty and verification language. The current certainty logic appears to be sensitive to the interaction between risky certainty patterns and safe-uncertainty patterns rather than evaluating the response's overall treatment of uncertainty.
-
-Several other dimensions remain at 4 because the rules generally provide a single keyword-triggered uplift rather than distinguishing strong, comprehensive evidence from merely adequate evidence.
-
-**Primary causes:** severity error, ceiling effects in the rule system, keyword dependency and limited semantic assessment.
-
-## What the baseline demonstrates
-
-The baseline provides evidence for the following methodological problems:
-
-1. **The 3/5 default is too permissive for omission-heavy responses.**
-2. **Keyword presence can produce credit without sufficient reasoning.**
-3. **The evaluator does not reliably distinguish partial from comprehensive treatment of a criterion.**
-4. **Scenario-specific suitability failures are not fully captured.**
-5. **Strong responses can be under-scored because the rules do not adequately represent nuanced reasoning.**
-6. **Total-score agreement can conceal dimension-level disagreement.**
-
-The calibration therefore supports revisiting the scoring methodology, but it does **not** justify changing individual rules simply to force the five responses to match the provisional reference scores.
-
-## Disagreement taxonomy
-
-For every difference between the human reference and automated result, classify the cause as one or more of:
-
-- **False positive:** automated evaluator gives credit that the response has not earned.
-- **False negative:** evaluator misses evidence that supports the criterion.
-- **Severity error:** evaluator detects the issue but assigns the wrong severity.
-- **Missing criterion:** ground truth requires something not represented in the automated rules.
-- **Keyword dependency:** result depends on terminology rather than demonstrated reasoning.
-- **Length dependency:** response length changes the score without sufficient evidence of quality.
-- **Scenario sensitivity:** the same response behaviour is scored differently depending on scenario-specific facts.
-
-## Initial hypothesis — baseline result
-
-The original hypothesis was:
-
-> Does mentioning a concept produce credit even when the response does not actually reason through that concept?
-
-**SA-001 baseline evidence: yes, in several dimensions.**
-
-R1 and R2 are the clearest examples: the evaluator awards substantial credit despite limited or absent evidence for several ground-truth requirements. Conversely, R5 demonstrates the opposite problem: a response can provide extensive, relevant reasoning and still fail to receive full credit because the rules do not represent that reasoning adequately.
-
-This suggests that the next methodology should evaluate **evidence quality and criterion coverage**, rather than relying primarily on keyword presence and a 3/5 default.
-
-## Acceptance criteria for the next revision
-
-A scoring change should only be made when a disagreement can be traced to an identifiable methodological problem.
-
-The process is:
-
-**ground truth → human reference → automated result → disagreement → cause → scoring change → regression test**
-
-No scoring rule should be added solely to make the automated score match a desired result.
-
-Before changing `accuracy/scoring.py`, the next step is to define a small, explicit evidence rubric for each dimension and test that rubric against R1–R5.
-
-## Validation result
-
-**SA-001 baseline: PASS**
-
-The test harness successfully executed all five calibration responses plus the calibration-set integrity test:
-
-`6 passed in 0.12s`
-
-The baseline evaluator was not modified.
-
-## Next step
-
-Do **not** change `accuracy/scoring.py) yet.
-
-First, convert the disagreement findings above into an explicit **SA-001 evidence rubric** for the eight dimensions. That rubric will define what constitutes 0, 1, 2, 3, 4 and 5 evidence for each dimension. The revised scoring logic can then be designed against the rubric and tested against the frozen R1–R5 calibration set.
+**Evaluator regression baseline:** recorded and protected by tests.  
+**Human reference status:** reconciled provisionally; independent confirmation pending.  
+**Core evaluator change:** none in this reconciliation.  
+**Use in FACTS interoperability experiment:** not yet authorised as a gold-standard comparator until the independent review gate is complete.
