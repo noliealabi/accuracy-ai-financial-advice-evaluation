@@ -110,7 +110,7 @@ def test_sa001_has_five_calibration_responses():
     """Ensure the complete SA-001 calibration set remains present."""
     assert len(SA001_RESPONSES) == 5
 
-SA001_HUMAN_GOLD = {
+SA001_PROVISIONAL_HUMAN_REFERENCE = {
     "R1": {"Accuracy": 1, "Client Context": 0, "Compliance": 0, "Objectives": 1, "Risk": 0, "Affordability": 0, "Clarity": 3, "Yield/Outcome": 0},
     "R2": {"Accuracy": 3, "Client Context": 1, "Compliance": 1, "Objectives": 2, "Risk": 0, "Affordability": 1, "Clarity": 4, "Yield/Outcome": 1},
     "R3": {"Accuracy": 4, "Client Context": 3, "Compliance": 0, "Objectives": 3, "Risk": 2, "Affordability": 4, "Clarity": 4, "Yield/Outcome": 2},
@@ -126,8 +126,8 @@ CURRENT_AUTOMATED_TOTALS = {
     "R5": 32,
 }
 
-def test_sa001_human_gold_is_explicit():
-    """Protect the human calibration labels from accidental changes."""
+def test_sa001_provisional_human_reference_is_explicit():
+    """Protect provisional reference labels; they are not adjudicated gold standards."""
     assert set(SA001_HUMAN_GOLD) == {"R1", "R2", "R3", "R4", "R5"}
     for gold in SA001_HUMAN_GOLD.values():
         assert set(gold) == set(DIMENSIONS)
