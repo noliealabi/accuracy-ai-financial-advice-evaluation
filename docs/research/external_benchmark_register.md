@@ -225,6 +225,7 @@ A possible future architecture is a modular evaluation interface in which extern
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-28 | Initial living register; ten Mercor-selected benchmarks recorded; FACTS Grounding provenance, construct, permission and experiment assessment added. |
+| 0.2 | 2026-12-28 | Added dataset integrity, v1/v2 judge-methodology and leaderboard comparability caveats; narrowed FACTS experiment to original financial documents first. |
 
 ## 8. Update protocol
 
@@ -236,3 +237,57 @@ Update this register whenever:
 - a source is found to be incorrect, incomplete or superseded.
 
 Each update must include the review date, exact asset/version, source evidence, reviewer, decision and rationale. Do not silently overwrite a previous permission or decision state; preserve the change history.
+
+
+## 5.7 Additional due-diligence finding — dataset integrity and leaderboard comparability (28 December 2026)
+
+A review of Google DeepMind's public dataset card, original technical report, Kaggle leaderboard description and the FACTS Grounding evaluation documentation in the Google DeepMind `gbench` repository identified material caveats that must be carried into any experiment.
+
+### Public split is not the full leaderboard
+
+The public Hugging Face split contains 860 examples. The full FACTS Grounding v1 benchmark contains 1,719 examples: 860 public and 859 private. Published leaderboard results cover both splits. An experiment on the public split cannot be represented as a reproduction of the full leaderboard or compared directly with a full-set leaderboard score.
+
+### Public example consistency issues
+
+The `gbench` implementation documentation reports mismatches between some model prompts and the document/request presented to the judge. It identifies:
+- row 602: prompt lacks its document;
+- row 798: prompt contains a different document;
+- rows 44, 193, 448, 585 and 763: prompt document differs from the judge's copy;
+- rows 70 and 485: prompt contains only part of the judge's document;
+- rows 325, 540, 815 and 822: prompt asks a different question from the judge's copy;
+- row 613: no question is present.
+
+It also reports that Kaggle dataset version 17 omits rows 29, 431, 602 and 834. These are implementation/reproduction findings published by the gBench maintainers, not an official erratum from the FACTS authors. They nevertheless create a clear requirement for row-level input integrity checks before any benchmark run. The exact row numbering convention and dataset revision must be pinned in the experiment record.
+
+### Judge methodology is version-sensitive
+
+The original FACTS Grounding v1 paper describes an ensemble of three judge models (Gemini 1.5 Pro, GPT-4o and Claude 3.5 Sonnet), selected prompts using a held-out human-annotated set, and aggregation of their judgements. The later FACTS Grounding v2 / FACTS Benchmark Suite material describes an updated judging approach. The gBench documentation states that its reproduction uses the v2 judging prompts and a Gemini judge cascade, and explicitly sets `leaderboard_comparable = false`; it also notes differences from the leaderboard's multi-judge aggregation and the private split.
+
+Therefore, “FACTS Grounding” is not one timeless scoring procedure. A reproducible record must state whether it uses the v1 paper, v2 methodology, official leaderboard implementation, or a third-party reproduction. Do not cite a result as FACTS leaderboard-comparable unless the official evaluation protocol, split, judges, prompts, parsing and aggregation are all matched.
+
+### Construct limitation confirmed by the original paper
+
+The original dataset quality-assurance description says the authors excluded tasks requiring expert-level domain knowledge, mathematical or logical reasoning, and complex reasoning. This is a major limitation for financial advice evaluation: advice suitability and regulatory application often require precisely those forms of domain-specific reasoning. FACTS can inform source-faithfulness checks, but its benchmark design cannot establish that a model correctly interprets financial rules or recommends an appropriate course of action.
+
+### Revised decision and experiment implications
+
+**Decision remains EXPLORE; no adoption.** The first A.C.C.U.R.A.C.Y. experiment should use original synthetic financial documents and claim-level human annotations, not use the FACTS public set as ground truth. If a later external replication is justified:
+1. pin the exact dataset commit and files;
+2. run schema, prompt/document/request consistency and duplicate checks;
+3. quarantine or transparently exclude malformed examples under a predeclared rule;
+4. retain a full inclusion/exclusion ledger and report denominators;
+5. specify v1 or v2 judging protocol and exact judge models/prompts;
+6. report public-split results only as public-split results;
+7. never compare a modified run with the official leaderboard without protocol equivalence;
+8. preserve our independent human gold-standard procedure.
+
+### Source record for this addendum
+
+- Original FACTS Grounding v1 paper and methodology: https://arxiv.org/abs/2501.03200 and https://storage.googleapis.com/deepmind-media/FACTS/FACTS_grounding_paper.pdf
+- Official dataset card and licence declaration: https://huggingface.co/datasets/google/FACTS-grounding-public
+- Official dataset revision history: https://huggingface.co/datasets/google/FACTS-grounding-public/tree/main
+- FACTS Grounding v2 / full suite description and public/private split: https://www.kaggle.com/facts-leaderboard and https://storage.googleapis.com/deepmind-media/FACTS/FACTS_benchmark_suite_paper.pdf
+- gBench reproduction notes, input integrity findings and explicit non-comparability statement: https://github.com/google-deepmind/gbench/blob/main/docs/evals/facts_grounding.md
+- Google DeepMind's benchmark overview: https://deepmind.google/blog/facts-grounding-a-new-benchmark-for-evaluating-the-factuality-of-large-language-models/
+
+**Evidence status:** Public dataset licence declaration verified at the pinned revision; benchmark methodology and gBench reproduction caveats reviewed. Asset-level third-party rights in source documents and any commercial redistribution scope remain subject to further review. No data downloaded, copied into the project benchmark, or redistributed as part of this review.
