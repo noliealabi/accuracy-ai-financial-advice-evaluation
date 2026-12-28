@@ -1,3 +1,5 @@
+> **Reconciliation notice — 28 December 2026:** This document contains historical calibration snapshots from different stages of the evaluator's development. The current provisional reference labels are the dimension-level values in `tests/test_sa001_calibration.py` (`SA001_HUMAN_GOLD`), with totals **5, 13, 22, 34, 40**. The current automated totals protected by `CURRENT_AUTOMATED_TOTALS` are **13, 20, 22, 33, 32**. Earlier totals in the opening sections of this document (including automated 19, 26, 27, 32, 31 and intermediate post-change results) are historical snapshots, not current outputs. The reconciled labels remain **provisional**, not independently adjudicated gold standards. See `docs/validation/SA-001_calibration.md` for the authoritative current table, status and reconciliation record. No scoring code was changed by this documentation correction.
+
 # SA-001 Disagreement Analysis
 
 ## Purpose
