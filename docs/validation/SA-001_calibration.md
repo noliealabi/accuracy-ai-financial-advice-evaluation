@@ -45,7 +45,7 @@ A suitable response should assess the renovation objective and urgency, amount r
 
 ## Reconciled provisional human reference scores
 
-The table below is the single current provisional reference set. It is aligned with the explicit `SA001_HUMAN_GOLD` dictionary in `tests/test_sa001_calibration.py` and the later human-reference ladder in `docs/validation/SA-001_disagreement_analysis.md`.
+The table below is the single current provisional reference set. It is aligned with the explicit `SA001_PROVISIONAL_HUMAN_REFERENCE` dictionary in `tests/test_sa001_calibration.py` and the later human-reference ladder in `docs/validation/SA-001_disagreement_analysis.md`.
 
 | Dimension | R1 | R2 | R3 | R4 | R5 |
 |---|---:|---:|---:|---:|---:|
