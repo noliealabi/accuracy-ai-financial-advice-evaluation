@@ -226,6 +226,7 @@ A possible future architecture is a modular evaluation interface in which extern
 |---|---|---|
 | 0.1 | 2026-12-28 | Initial living register; ten Mercor-selected benchmarks recorded; FACTS Grounding provenance, construct, permission and experiment assessment added. |
 | 0.2 | 2026-12-28 | Added dataset integrity, v1/v2 judge-methodology and leaderboard comparability caveats; narrowed FACTS experiment to original financial documents first. |
+| 0.3 | 2026-12-28 | Recorded A.C.C.U.R.A.C.Y. SA-001 reference-label inconsistency and created a separate FACTS experiment protocol draft; no integration approved. |
 
 ## 8. Update protocol
 
@@ -291,3 +292,14 @@ The original dataset quality-assurance description says the authors excluded tas
 - Google DeepMind's benchmark overview: https://deepmind.google/blog/facts-grounding-a-new-benchmark-for-evaluating-the-factuality-of-large-language-models/
 
 **Evidence status:** Public dataset licence declaration verified at the pinned revision; benchmark methodology and gBench reproduction caveats reviewed. Asset-level third-party rights in source documents and any commercial redistribution scope remain subject to further review. No data downloaded, copied into the project benchmark, or redistributed as part of this review.
+
+
+## 5.8 A.C.C.U.R.A.C.Y. baseline readiness finding (28 December 2026)
+
+Review of the existing repository's SA-001 validation documents found inconsistent provisional/reference score ladders between `docs/validation/SA-001_calibration.md` and `docs/validation/SA-001_disagreement_analysis.md`. The documents report different totals for some of the same response variants. This must be reconciled through the project's independent human gold-standard process before SA-001 is used as a calibration comparator in any external interoperability experiment.
+
+The reviewed deterministic function in `accuracy/scoring.py` exposes `evaluate_response(scenario, response)`; this function does not accept a supplied source document. This indicates that a document-grounding test should initially be designed as a separate diagnostic/adapter, not assumed to be an existing capability of the deterministic scorer. The full repository architecture must be reviewed before implementation; this observation does not establish that no other semantic evaluation components exist.
+
+A separate draft protocol has been created at `docs/research/FACTS_grounding_experiment_protocol.md`. It proposes original synthetic financial documents, claim-level evidence labels, blinded independent annotation, and separate reporting of the diagnostic from the existing /40 score. It is design-only and not authorised for execution or core integration.
+
+**Current blocker:** reconcile the canonical SA-001 reference labels and confirm the independent reviewer/adjudicator protocol before any human-gold comparison. This is a research-integrity gate, not a reason to change project direction.
